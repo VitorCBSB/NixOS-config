@@ -173,6 +173,7 @@
        xdg-desktop-portal
        telegram-desktop
        zoom-us
+       p7zip
     ];
 
     # Variables needed to make Nvidia function with stuff
