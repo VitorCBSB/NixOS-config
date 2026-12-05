@@ -4,6 +4,26 @@
 
 { config, pkgs, ... }:
 
+let
+  # nixpkgs + a local copy of NixOS/nixpkgs#596428 (discord: fix updater patch).
+  # Remove this whole block once the fix reaches nixos-unstable.
+  patchedNixpkgs = pkgs.applyPatches {
+    name = "nixpkgs-patched-discord";
+    src = pkgs.path;
+    patches = [
+      (pkgs.fetchpatch {
+        name = "discord-new-updater.patch";
+        url = "https://github.com/NixOS/nixpkgs/commit/786030c5e05bd3b886e0ad5b247a52c8231548ce.patch";
+        hash = pkgs.lib.fakeHash; # replace after the first build, see below
+      })
+    ];
+  };
+
+  patchedPkgs = import patchedNixpkgs {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -153,7 +173,7 @@
      systemPackages = with pkgs; [
        vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
        neovim
-       discord
+       patchedPkgs.discord
        keepassxc
        dropbox
        libva-utils
