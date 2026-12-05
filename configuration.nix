@@ -14,7 +14,7 @@ let
       (pkgs.fetchpatch {
         name = "discord-new-updater.patch";
         url = "https://github.com/NixOS/nixpkgs/commit/786030c5e05bd3b886e0ad5b247a52c8231548ce.patch";
-        hash = pkgs.lib.fakeHash; # replace after the first build, see below
+	hash = "sha256-fiF2LYtMl8e64l3bdPS63aiLG/QNFQCLl0/cGlV08bg=";
       })
     ];
   };
